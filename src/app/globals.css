@@ -1,26 +1,424 @@
 @import "tailwindcss";
 
+/* ══════════════════════════════════════════════
+   CSS CUSTOM PROPERTIES — THEME SYSTEM
+   Dark  → :root default
+   Light → [data-theme="light"] overrides
+══════════════════════════════════════════════ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ── Dark (default) ── */
+  --bg:            #0A0A0F;
+  --surface:       #111118;
+  --border:        #1E1E2E;
+  --ink:           #E8E8F0;
+  --muted:         #4A4A6A;
+  --secondary:     #6A6A8A;
+
+  --indigo:        #5C6BFF;
+  --indigo-rgb:    92, 107, 255;
+  --cyan:          #00D4FF;
+  --cyan-rgb:      0, 212, 255;
+  --acid:          #39FF14;
+  --acid-rgb:      57, 255, 20;
+  --alert:         #FF3B3B;
+
+  --nav-bg:        rgba(10, 10, 15, 0.85);
+  --nav-border:    rgba(30, 30, 46, 0.8);
+  --dot-color:     #1E1E2E;
+  --gauge-track:   #1E1E2E;
+
+  --selection-bg:  #5C6BFF;
+  --selection-fg:  #0A0A0F;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+[data-theme="light"] {
+  /* ── Light — warm parchment editorial ── */
+  --bg:            #F5F0E8;
+  --surface:       #EDE8DC;
+  --border:        #C8C0B0;
+  --ink:           #0A0A0F;
+  --muted:         #7A7068;
+  --secondary:     #4A4540;
+
+  --indigo:        #4A5AFF;
+  --indigo-rgb:    74, 90, 255;
+  --cyan:          #0099CC;
+  --cyan-rgb:      0, 153, 204;
+  --acid:          #1A9E00;
+  --acid-rgb:      26, 158, 0;
+  --alert:         #CC2200;
+
+  --nav-bg:        rgba(245, 240, 232, 0.88);
+  --nav-border:    rgba(200, 192, 176, 0.9);
+  --dot-color:     #C8C0B0;
+  --gauge-track:   #C8C0B0;
+
+  --selection-bg:  #4A5AFF;
+  --selection-fg:  #F5F0E8;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ══════════════════════════════════════════════
+   RESET
+══════════════════════════════════════════════ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-fg);
+}
+
+/* ══════════════════════════════════════════════
+   BUTTONS
+══════════════════════════════════════════════ */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--indigo);
+  color: #fff;
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.8125rem;
+  border: 2px solid var(--indigo);
+  transition: all 0.2s;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-primary:hover {
+  background: transparent;
+  color: var(--indigo);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--ink);
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.8125rem;
+  border: 2px solid var(--border);
+  transition: all 0.2s;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-ghost:hover {
+  border-color: var(--ink);
+}
+
+/* ══════════════════════════════════════════════
+   CARDS & TAGS
+══════════════════════════════════════════════ */
+
+.card-dark {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Dark-inset card — stays dark in light mode for pipeline/editor panels */
+.card-inset {
+  background: #0A0A0F;
+  border: 1px solid #1E1E2E;
+  padding: 1.5rem;
+}
+[data-theme="light"] .card-inset {
+  background: #16161F;
+  border-color: #2A2A3A;
+}
+
+.tag {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  border: 1px solid var(--border);
+  padding: 0.25rem 0.75rem;
+  color: var(--muted);
+  transition: all 0.2s;
+}
+
+.tag-active {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  border: 1px solid var(--indigo);
+  background: rgba(var(--indigo-rgb), 0.1);
+  padding: 0.25rem 0.75rem;
+  color: var(--indigo);
+  transition: all 0.2s;
+}
+
+/* ══════════════════════════════════════════════
+   BACKGROUNDS & DECORATION
+══════════════════════════════════════════════ */
+
+.particle-bg {
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(var(--indigo-rgb), 0.07) 0%, transparent 55%),
+    radial-gradient(circle at 80% 20%, rgba(var(--cyan-rgb), 0.05) 0%, transparent 45%),
+    radial-gradient(circle at 60% 80%, rgba(var(--indigo-rgb), 0.04) 0%, transparent 40%);
+}
+
+.dot-grid {
+  background-image: radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ══════════════════════════════════════════════
+   NAV
+══════════════════════════════════════════════ */
+
+.frosted-nav {
+  background: var(--nav-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--nav-border);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+/* ══════════════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════════════ */
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-wrapper {
+  --marquee-dur: 28s;
+  transition: --marquee-dur 0.5s;
+}
+.marquee-wrapper:hover .animate-marquee {
+  animation-duration: 56s;
+}
+.animate-marquee {
+  animation: marquee var(--marquee-dur, 28s) linear infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1.2); box-shadow: 0 0 8px var(--acid); }
+  50%       { opacity: 0.6; transform: scale(0.8); box-shadow: 0 0 3px var(--acid); }
+}
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--acid);
+  animation: pulse-dot 1.8s ease-in-out infinite;
+  box-shadow: 0 0 6px var(--acid);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fade-in 0.4s ease forwards;
+}
+
+/* ══════════════════════════════════════════════
+   TYPOGRAPHY UTILITIES
+══════════════════════════════════════════════ */
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--indigo), var(--cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--muted);
+  margin-bottom: 1rem;
+  transition: color 0.25s ease;
+}
+
+/* ══════════════════════════════════════════════
+   MISC
+══════════════════════════════════════════════ */
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.gauge-ring {
+  background: conic-gradient(
+    var(--indigo) 0deg 144deg,
+    var(--cyan) 144deg 200deg,
+    var(--gauge-track) 200deg 360deg
+  );
+  transition: all 0.6s ease;
+}
+
+/* ── Theme toggle button ── */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.theme-toggle:hover {
+  border-color: var(--indigo);
+  color: var(--indigo);
+}
+
+/* ══════════════════════════════════════════════
+   DARK-INSET PANEL
+   Keeps pipeline visualizer & code editor panels
+   dark even when page is in light mode — per the
+   design spec for gradient visibility.
+══════════════════════════════════════════════ */
+
+.dark-inset {
+  --bg:          #0A0A0F;
+  --surface:     #111118;
+  --border:      #1E1E2E;
+  --ink:         #E8E8F0;
+  --muted:       #4A4A6A;
+  --indigo:      #5C6BFF;
+  --indigo-rgb:  92, 107, 255;
+  --cyan:        #00D4FF;
+  --cyan-rgb:    0, 212, 255;
+  --acid:        #39FF14;
+  --acid-rgb:    57, 255, 20;
+  --dot-color:   #1E1E2E;
+  --gauge-track: #1E1E2E;
+  background: #0A0A0F;
+  color: #E8E8F0;
+  border-color: #1E1E2E;
+  transition: none;
+}
+
+/* ══════════════════════════════════════════════
+   GLOBAL HOVER STATES
+══════════════════════════════════════════════ */
+
+/* Button shimmer sweep */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+  transform: skewX(-18deg);
+}
+.btn-primary:hover::after {
+  animation: btn-shimmer 0.4s ease forwards;
+}
+@keyframes btn-shimmer {
+  from { left: -100%; }
+  to   { left: 160%; }
+}
+
+/* Card lift + glow on hover */
+.card-dark {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+.card-dark:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 28px rgba(92, 107, 255, 0.13);
+}
+
+/* Nav link underline slide-in */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--ink);
+  transition: width 0.2s ease;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ══════════════════════════════════════════════
+   CRT FLICKER (hero disclaimer text)
+══════════════════════════════════════════════ */
+
+@keyframes crt-flicker {
+  0%   { opacity: 0; }
+  5%   { opacity: 0.7; }
+  8%   { opacity: 0.2; }
+  12%  { opacity: 0.9; }
+  15%  { opacity: 0.3; }
+  20%  { opacity: 1; }
+  22%  { opacity: 0.6; }
+  25%  { opacity: 1; }
+  100% { opacity: 1; }
+}
+.crt-in {
+  opacity: 0;
+  animation: crt-flicker 0.55s ease forwards;
+}
+
+/* ══════════════════════════════════════════════
+   GAUGE RING — animated via JS (override static)
+══════════════════════════════════════════════ */
+
+.gauge-ring-animated {
+  background: conic-gradient(
+    var(--indigo) 0deg 0deg,
+    var(--gauge-track) 0deg 360deg
+  );
+  transition: none;
 }
